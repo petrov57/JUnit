@@ -2,8 +2,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import exceptions.AlreadyDefinedException;
 import exceptions.NotDefinedException;
-import org.junit.Test;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 
 import java.util.List;
@@ -18,7 +18,7 @@ public class DictionaryTest {
     }
 
     @Test
-    public void testDefineNewWord() throws NotDefinedException {
+    public void testDefineNewWord() throws NotDefinedException, AlreadyDefinedException {
         dictionary.defineWord("casa", "Edificio para vivir");
 
         List <String> definitions = dictionary.getDefinitions("casa");
@@ -28,7 +28,7 @@ public class DictionaryTest {
 
 
     @Test
-    public void testDefineDifferentWords() throws NotDefinedException {
+    public void testDefineDifferentWords() throws NotDefinedException, AlreadyDefinedException {
         dictionary.defineWord("casa", "Vivienda");
         dictionary.defineWord("perro", "Mamífero doméstico");
 
@@ -42,7 +42,7 @@ public class DictionaryTest {
     }
 
     @Test
-    public void testDefineSameWordMultipleTimes() throws NotDefinedException {
+    public void testDefineSameWordMultipleTimes() throws NotDefinedException, AlreadyDefinedException {
         dictionary.defineWord("casa", "Vivienda");
         dictionary.defineWord("casa", "Edificio para vivir");
 
@@ -58,20 +58,19 @@ public class DictionaryTest {
     }
 
     @Test
-    public void testGetNonDefinedWord () throws NotDefinedException {
+    public void testGetNonDefinedWord () throws NotDefinedException, AlreadyDefinedException {
         dictionary.defineWord("casa", "Vivienda");
 
         assertThrows(NotDefinedException.class, () -> dictionary.getDefinitions("perro"));
     }
 
     @Test
-    public void testRepeatedDefinitions() throws NotDefinedException {
+    public void testRepeatedDefinitions() throws NotDefinedException, AlreadyDefinedException {
         dictionary.defineWord("casa", "Vivienda");
-        dictionary.defineWord("casa", "Vivienda");
-
-        List <String> definitions = dictionary.getDefinitions("casa");
 
         assertThrows(AlreadyDefinedException.class, () -> dictionary.defineWord("casa", "Vivienda"));
+
+        List<String> definitions = dictionary.getDefinitions("casa");
         assertEquals(1, definitions.size());
 
     }

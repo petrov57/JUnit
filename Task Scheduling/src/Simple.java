@@ -1,6 +1,6 @@
 import java.math.BigDecimal;
 
-public class Simple {
+public class Simple implements Task {
     private BigDecimal euros;
     private int days;
 

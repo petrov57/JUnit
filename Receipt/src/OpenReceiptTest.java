@@ -44,6 +44,12 @@ public class OpenReceiptTest {
     }
 
     @Test
+    public void testAddTaxesEmptyReceipt () throws IsClosedException {
+        receipt.addTaxes(new BigDecimal("20"));
+        assertEquals(0, new BigDecimal("0").compareTo(receipt.getTotal()));
+    }
+
+    @Test
     public void testAddZeroTaxesOpenReceipt() throws IsClosedException {
         receipt.addLine(new BigDecimal("100"), 2);
         receipt.addLine(new BigDecimal("200"), 2);
@@ -64,6 +70,10 @@ public class OpenReceiptTest {
         receipt.addLine(new BigDecimal("10.50"), 2);
         receipt.addLine(new BigDecimal("5.25"), 3);
 
-        assertEquals(0, new BigDecimal("36.75").compareTo(receipt.getTotal()));
+        receipt.addTaxes(new BigDecimal("21"));
+
+        assertEquals(0, new BigDecimal("44.4675").compareTo(receipt.getTotal()));
     }
+
+
 }

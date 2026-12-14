@@ -5,8 +5,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class MergerTest {
 
@@ -34,6 +33,14 @@ public class MergerTest {
 
         assertThrows(IllegalArgumentException.class,
                 () -> merger.mergeSorted(list1, list2));
+    }
+
+    @Test
+    public void testSecondListNotSortedAndFirstEmpty() {
+        List<Integer> list2 = Arrays.asList(5, 4);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> merger.mergeSorted(Collections.emptyList(), list2));
     }
 
     @Test
@@ -103,7 +110,15 @@ public class MergerTest {
     }
 
     @Test
-    public void testListWithDifferentSizes() {
+    public void testFirstListLarger() {
+        List<Integer> list1 = Arrays.asList(1, 2, 3, 4, 5);
+        List<Integer> list2 = Arrays.asList(6, 7, 8);
+
+        assertEquals(Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8), merger.mergeSorted(list1, list2));
+    }
+
+    @Test
+    public void testSecondListLarger() {
         List<Integer> list1 = Arrays.asList(1, 2, 3);
         List<Integer> list2 = Arrays.asList(4, 5, 6, 7, 8);
 
@@ -125,5 +140,18 @@ public class MergerTest {
 
         assertEquals(Arrays.asList(1, 2), merger.mergeSorted(list1, list2));
     }
+
+    @Test
+    public void testFirstListNull(){
+        List<Integer> list2 = Arrays.asList(1,2);
+        assertThrows(IllegalArgumentException.class, () -> merger.mergeSorted(null, list2));
+    }
+
+    @Test
+    public void testSecondListNull(){
+        List<Integer> list1 = Arrays.asList(1,2);
+        assertThrows(IllegalArgumentException.class, () -> merger.mergeSorted(list1, null));
+    }
+
 
 }

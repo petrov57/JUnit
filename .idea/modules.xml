@@ -2,10 +2,14 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/Apocalipsis/Apocalipsis.iml" filepath="$PROJECT_DIR$/Apocalipsis/Apocalipsis.iml" />
       <module fileurl="file://$PROJECT_DIR$/Dictionary/Dictionary.iml" filepath="$PROJECT_DIR$/Dictionary/Dictionary.iml" />
+      <module fileurl="file://$PROJECT_DIR$/ForestFire/ForestFire.iml" filepath="$PROJECT_DIR$/ForestFire/ForestFire.iml" />
       <module fileurl="file://$PROJECT_DIR$/JUnit Problems.iml" filepath="$PROJECT_DIR$/JUnit Problems.iml" />
       <module fileurl="file://$PROJECT_DIR$/Merger/Merger.iml" filepath="$PROJECT_DIR$/Merger/Merger.iml" />
       <module fileurl="file://$PROJECT_DIR$/Receipt/Receipt.iml" filepath="$PROJECT_DIR$/Receipt/Receipt.iml" />
+      <module fileurl="file://$PROJECT_DIR$/ReceiptPrintable/ReceiptPrintable.iml" filepath="$PROJECT_DIR$/ReceiptPrintable/ReceiptPrintable.iml" />
+      <module fileurl="file://$PROJECT_DIR$/ReceiptV2/ReceiptV2.iml" filepath="$PROJECT_DIR$/ReceiptV2/ReceiptV2.iml" />
       <module fileurl="file://$PROJECT_DIR$/Task Scheduling/Task Scheduling.iml" filepath="$PROJECT_DIR$/Task Scheduling/Task Scheduling.iml" />
     </modules>
   </component>
